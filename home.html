@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome - Chanssa Chingu</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        body { 
+            /* GANTI URL DI BAWAH DENGAN LINK FOTO KAMU */
+            background: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.55)), 
+                        url('https://i1-c.pinimg.com/736x/6d/c7/d8/6dc7d8f80871f569e077cfddc2c5f5ad.jpg'); 
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            height: 100vh; 
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .welcome-container {
+            text-align: center;
+            max-width: 500px; /* Sedikit dilebarkan agar teks mengalir bagus */
+            width: 90%;
+        }
+
+        .brand-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: white;
+            text-shadow: 2px 4px 10px rgba(0,0,0,0.5);
+            margin-bottom: 5px;
+            letter-spacing: -1px;
+        }
+
+        .slogan-text {
+            color: rgba(255, 255, 255, 0.95);
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.3);
+        }
+
+        .login-card {
+            background: rgba(255, 255, 255, 0.15); /* Efek kaca transparan */
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 35px;
+            border-radius: 25px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .form-control {
+            background: rgba(255, 255, 255, 0.9) !important;
+            border-radius: 15px;
+            border: none;
+            padding: 12px;
+            font-weight: 500;
+        }
+
+        .btn-start {
+            background: #2771e1;
+            color: white;
+            border: none;
+            border-radius: 15px;
+            padding: 12px;
+            font-weight: bold;
+            transition: 0.3s;
+            margin-top: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-start:hover {
+            background: #2771e1;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(13, 110, 253, 0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="welcome-container">
+        <h1 class="brand-title">CHANSSA CHINGU</h1>
+        
+        <p class="slogan-text">
+            Annyeong! Cek list drakor pilihan yang aku kumpulin khusus buat kamu. <br>
+            Yuk, kenali dunia drakor lebih dalam bareng aku, <strong>Chanssa</strong>!
+        </p>
+
+        <div class="login-card">
+            <h6 class="text-white mb-3 fw-bold text-uppercase" style="font-size: 0.8rem; letter-spacing: 1px;">Kenalan dulu yuk, namamu siapa?</h6>
+            <input type="text" id="namaUser" class="form-control text-center mb-3" placeholder="Tulis namamu di sini..." autocomplete="off">
+            
+            <button onclick="prosesMasuk()" class="btn btn-start w-100">
+                BUKA LIST DRAKOR <i class="bi bi-collection-play-fill ms-2"></i>
+            </button>
+        </div>
+    </div>
+
+    <script>
+    function prosesMasuk() {
+        var el = document.getElementById('namaUser');
+        var nama = el.value.trim();
+
+        if (nama !== "") {
+            // Simpan nama ke localStorage
+            localStorage.setItem('nama_user_drakor', nama);
+            // Pindah ke halaman explore
+            window.location.assign("/explore");
+        } else {
+            alert("Nama tidak boleh kosong ya, Chingu! 😊");
+        }
+    }
+
+    // Support klik Enter pada keyboard
+    document.getElementById('namaUser').addEventListener('keypress', function (e) {
+        if (e.key === 'Enter') prosesMasuk();
+    });
+    </script>
+</body>
+</html>

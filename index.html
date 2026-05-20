@@ -1,0 +1,259 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container my-4">
+    <div class="row align-items-center mb-4 g-3">
+        <div class="col-12 col-md-4 text-start">
+            <h2 class="fw-bold text-info mb-0">Explore <span class="text-white">Drakor</span></h2>
+        </div>
+        
+        <div class="col-12 col-md-5">
+            <div class="input-group">
+                <input type="text" id="searchDrakor" class="form-control bg-dark text-white border-secondary" placeholder="Cari judul drakor di sini..." onkeyup="filterDrakor()" autocomplete="off">
+                <span class="input-group-text bg-info text-dark border-0">
+                    <i class="bi bi-search"></i>
+                </span>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-3 text-md-end text-start d-flex justify-content-md-end justify-content-start gap-2">
+            <button class="btn btn-success fw-bold btn-sm p-2" data-bs-toggle="modal" data-bs-target="#modalTambahDrakor">
+                <i class="bi bi-plus-circle me-1"></i> Tambah List
+            </button>
+            <span class="badge bg-info text-dark p-2 fs-6 d-flex align-items-center">{{ koleksi|length }} Judul</span>
+        </div>
+    </div>
+
+    <div class="mb-4 text-center">
+        <p class="text-white-50 small mb-2">Filter berdasarkan Genre:</p>
+        <div class="d-flex flex-wrap justify-content-center gap-2">
+            <a href="/explore" class="btn btn-sm btn-outline-info {{ 'active' if not genre_aktif }}">Semua</a>
+            <a href="/explore?genre=Action" class="btn btn-sm btn-outline-info {{ 'active' if genre_aktif == 'Action' }}">Action</a>
+            <a href="/explore?genre=Romance" class="btn btn-sm btn-outline-info {{ 'active' if genre_aktif == 'Romance' }}">Romance</a>
+            <a href="/explore?genre=Thriller" class="btn btn-sm btn-outline-info {{ 'active' if genre_aktif == 'Thriller' }}">Thriller</a>
+            <a href="/explore?genre=Comedy" class="btn btn-sm btn-outline-info {{ 'active' if genre_aktif == 'Comedy' }}">Comedy</a>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        {% for drakor in koleksi %}
+        <div class="col-6 col-md-4 col-lg-2 card-drakor">
+            <div class="card h-100 bg-secondary border-0 text-white shadow-sm movie-card" 
+                 style="cursor: pointer;" 
+                 data-bs-toggle="modal" 
+                 data-bs-target="#modalDrakor{{ drakor.id }}">
+                
+                <div class="position-relative">
+                    <img src="{{ drakor.poster }}" class="card-img-top" style="height: 250px; object-fit: cover;" alt="{{ drakor.judul }}">
+                    
+                    <div class="position-absolute bottom-0 start-0 rating-tag p-1 px-2 small bg-dark bg-opacity-75">
+                        <span class="text-warning">★</span> {{ drakor.rating }}
+                    </div>
+
+                    <div class="position-absolute top-0 end-0 m-2">
+                        {% if drakor.ditambahkan_oleh == 'Chanssa' %}
+                            <span class="badge bg-primary text-white text-uppercase" style="font-size: 0.75rem;">⭐ Admin</span>
+                        {% else %}
+                            <span class="badge bg-warning text-dark text-uppercase" style="font-size: 0.75rem;">✍️ {{ drakor.ditambahkan_oleh }}</span>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="card-body p-2 text-center">
+                    <h6 class="card-title fw-bold mb-0 text-truncate" style="font-size: 0.9rem;">{{ drakor.judul }}</h6>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" id="modalDrakor{{ drakor.id }}" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-lg modal-dialog-centered">
+                <div class="modal-content bg-dark text-white border-info shadow-lg">
+                    <div class="modal-body p-0">
+                        <div class="row g-0">
+                            <div class="col-md-5">
+                                <img src="{{ drakor.poster }}" class="img-fluid h-100 w-100" style="object-fit: cover; min-height: 450px;">
+                            </div>
+                            
+                            <div class="col-md-7 p-4">
+                                <button type="button" class="btn-close btn-close-white float-end" data-bs-dismiss="modal"></button>
+                                
+                                <h2 class="fw-bold text-info mb-1">{{ drakor.judul }}</h2>
+                                <span class="badge bg-warning text-dark mb-3">★ {{ drakor.rating }}</span>
+                                <span class="badge bg-secondary text-white mb-3" style="border-radius:5px;">
+                                    <i class="bi bi-calendar3 me-1"></i> {{ drakor.tahun }}
+                                </span>
+                                
+                                <div class="mb-3">
+                                    <h6 class="fw-bold text-white-50 small mb-1">Genre:</h6>
+                                    {% for g in drakor.genre %}
+                                        <span class="badge rounded-pill border border-info text-info me-1">{{ g }}</span>
+                                    {% endfor %}
+                                </div>
+
+                                <div class="mb-3 p-2 rounded" style="background: rgba(0, 255, 255, 0.05); border-left: 4px solid #0dcaf0;">
+                                    <h6 class="fw-bold small mb-1 text-info">Tersedia di:</h6>
+                                    <p class="mb-0 small">{{ drakor.nonton_di }}</p>
+                                </div>
+
+                                <div class="mt-3 d-flex flex-column gap-2">
+                                    <form action="/add_to_watchlist" method="POST" class="w-100">
+                                        <input type="hidden" name="judul_drakor" value="{{ drakor.judul }}">
+                                        <input type="hidden" name="nama_user" class="input-nama-otomatis" value="">
+                                        <button class="btn btn-info w-100 fw-bold py-2" type="submit">
+                                            <i class="bi bi-bookmark-heart-fill me-2"></i> TAMBAH KE WATCHLIST
+                                        </button>
+                                    </form>
+
+                                    {% if drakor.ditambahkan_oleh != 'Chanssa' %}
+                                        <form action="{{ url_for('hapus_drama', drama_id=drakor.id) }}" method="POST" class="w-100" onsubmit="return confirm('Apakah kamu yakin ingin menghapus drakor \'{{ drakor.judul }}\' dari list?');">
+                                            <button class="btn btn-outline-danger w-100 fw-bold py-2" type="submit">
+                                                <i class="bi bi-trash3-fill me-2"></i> HAPUS DARI LIST
+                                            </button>
+                                        </form>
+                                    {% endif %}
+                                </div>
+                                
+                                <h6 class="fw-bold mt-4">Sinopsis:</h6>
+                                <p class="opacity-75 small lh-sm">{{ drakor.sinopsis }}</p>
+                                
+                                <hr class="border-secondary">
+
+                                <h6 class="fw-bold">Komentar Chingu:</h6>
+                                <div class="comment-list mb-3 p-2 border border-secondary rounded" style="max-height: 120px; overflow-y: auto; background: #111;">
+                                    {% if drakor.komentar %}
+                                        {% for komen in drakor.komentar %}
+                                            <div class="bg-secondary bg-opacity-25 p-2 rounded mb-2 small border-start border-info border-2 text-white">
+                                                {{ komen }}
+                                            </div>
+                                        {% endfor %}
+                                    {% else %}
+                                        <p class="small opacity-50 text-center py-1">Belum ada komentar.</p>
+                                    {% endif %}
+                                </div>
+
+                                <form action="/tambah_komentar/{{ drakor.id }}" method="POST">
+                                    <div class="mb-2">
+                                        <input type="text" name="nama_komentator" class="form-control form-control-sm bg-dark text-white border-secondary input-nama-otomatis" placeholder="Nama kamu..." required>
+                                    </div>
+                                    <div class="input-group input-group-sm">
+                                        <input type="text" name="isi_komentar" class="form-control bg-dark text-white border-secondary" placeholder="Tulis komentar..." required>
+                                        <button class="btn btn-outline-info btn-sm" type="submit">KIRIM</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<div class="modal fade" id="modalTambahDrakor" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content bg-dark text-white border-success shadow-lg">
+            <div class="modal-header border-secondary">
+                <h5 class="modal-title text-success fw-bold"><i class="bi bi-plus-circle me-2"></i>Rekomendasi Drakor Baru</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form action="/rekomendasi_user" method="POST" onsubmit="simpanNamaLocal(this)">
+                    <div class="mb-3">
+                        <label class="form-label text-white-50 small mb-1">Nama Kamu (Chingu)</label>
+                        <input type="text" name="nama_rekomendator" class="form-control bg-dark text-white border-secondary input-nama-otomatis" placeholder="Masukkan nama kamu..." required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label text-white-50 small mb-1">Judul Drakor</label>
+                        <input type="text" name="judul_drakor_baru" class="form-control bg-dark text-white border-secondary" placeholder="Contoh: Vincenzo" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label text-white-50 small d-block mb-1">Genre</label>
+                        <div class="d-flex flex-wrap gap-2">
+                            <div class="form-check form-check-inline m-0">
+                                <input class="form-check-input" type="checkbox" name="genre_baru" value="Action" id="g_action">
+                                <label class="form-check-label small" for="g_action">Action</label>
+                            </div>
+                            <div class="form-check form-check-inline m-0">
+                                <input class="form-check-input" type="checkbox" name="genre_baru" value="Romance" id="g_romance">
+                                <label class="form-check-label small" for="g_romance">Romance</label>
+                            </div>
+                            <div class="form-check form-check-inline m-0">
+                                <input class="form-check-input" type="checkbox" name="genre_baru" value="Thriller" id="g_thriller">
+                                <label class="form-check-label small" for="g_thriller">Thriller</label>
+                            </div>
+                            <div class="form-check form-check-inline m-0">
+                                <input class="form-check-input" type="checkbox" name="genre_baru" value="Comedy" id="g_comedy">
+                                <label class="form-check-label small" for="g_comedy">Comedy</label>
+                            </div>
+                            <div class="form-check form-check-inline m-0">
+                                <input class="form-check-input" type="checkbox" name="genre_baru" value="Fantasy" id="g_fantasy">
+                                <label class="form-check-label small" for="g_fantasy">Fantasy</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label text-white-50 small mb-1">Rating Drakor (0.0 - 5.0)</label>
+                        <input type="number" name="rating_baru" class="form-control bg-dark text-white border-secondary" placeholder="Contoh: 4.8" step="0.1" min="0" max="5" required>
+                    </div>
+
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <label class="form-label text-white-50 small mb-1">Tahun Rilis</label>
+                            <input type="number" name="tahun_baru" class="form-control bg-dark text-white border-secondary" placeholder="2026" required>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label text-white-50 small mb-1">Nonton Di</label>
+                            <input type="text" name="nonton_baru" class="form-control bg-dark text-white border-secondary" placeholder="Netflix, Viu">
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label text-white-50 small mb-1">Link Gambar Poster</label>
+                        <input type="url" name="poster_baru" class="form-control bg-dark text-white border-secondary" placeholder="https://...">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label text-white-50 small mb-1">Sinopsis</label>
+                        <textarea name="sinopsis_baru" class="form-control bg-dark text-white border-secondary" rows="3" placeholder="Tulis sinopsis singkat..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-success w-100 fw-bold py-2">KIRIM REKOMENDASI</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Fungsi menyaring judul drakor real-time
+function filterDrakor() {
+    let input = document.getElementById('searchDrakor').value.toLowerCase();
+    let cards = document.getElementsByClassName('card-drakor');
+
+    for (let i = 0; i < cards.length; i++) {
+        let judul = cards[i].querySelector('.card-title').innerText.toLowerCase();
+        if (judul.includes(input)) {
+            cards[i].style.display = ""; 
+        } else {
+            cards[i].style.display = "none"; 
+        }
+    }
+}
+
+// Fungsi menyimpan nama ke localStorage saat submit list baru
+function simpanNamaLocal(form) {
+    const nama = form.nama_rekomendator.value;
+    localStorage.setItem('nama_user_drakor', nama);
+}
+
+// Otomatis mengisi semua input nama jika tersimpan di browser
+document.addEventListener("DOMContentLoaded", function() {
+    const namaTersimpan = localStorage.getItem('nama_user_drakor');
+    if (namaTersimpan) {
+        const semuaInputNama = document.querySelectorAll('.input-nama-otomatis');
+        semuaInputNama.forEach(input => {
+            input.value = namaTersimpan.trim();
+        });
+    }
+});
+</script>
+{% endblock %}

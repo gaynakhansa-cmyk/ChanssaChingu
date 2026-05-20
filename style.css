@@ -1,0 +1,84 @@
+/* ==========================================
+   1. GAYA UNTUK HALAMAN UTAMA (HOME / WELCOME)
+   ========================================== */
+body { 
+    background: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.55)), 
+                url('https://i.pinimg.com/originals/01/26/66/012666138676d4948a4d728637e17420.jpg'); 
+    background-size: cover;
+    background-position: center top;
+    background-attachment: fixed;
+    height: 100vh; 
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Poppins', sans-serif;
+}
+
+.welcome-container {
+    text-align: center;
+    max-width: 500px;
+    width: 90%;
+}
+
+.brand-title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: white;
+    text-shadow: 2px 4px 10px rgba(0,0,0,0.5);
+    margin-bottom: 5px;
+    letter-spacing: -1px;
+}
+
+.slogan-text {
+    color: rgba(255, 255, 255, 0.95);
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    text-shadow: 1px 1px 5px rgba(0,0,0,0.3);
+}
+
+.login-card {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 35px;
+    border-radius: 25px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+.form-control {
+    background: rgba(255, 255, 255, 0.9) !important;
+    border-radius: 15px;
+    border: none;
+    padding: 12px;
+    font-weight: 500;
+}
+
+.btn-start {
+    background: #0d6efd;
+    color: white;
+    border: none;
+    border-radius: 15px;
+    padding: 12px;
+    font-weight: bold;
+    transition: 0.3s;
+    margin-top: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-start:hover {
+    background: #004dc7;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(13, 110, 253, 0.3);
+}
+
+/* ==========================================
+   2. GAYA GLOBAL / NAVBAR (UNTUK HALAMAN EXPLORE & WATCHLIST)
+   ========================================== */
+.bg-custom-nav {
+    background-color: #004dc7 !important;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}

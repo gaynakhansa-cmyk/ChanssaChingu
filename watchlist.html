@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container my-5 text-white">
+    <div class="p-4 rounded shadow-lg" style="background: rgba(193, 127, 207, 0.1); border: 1px solid var(--accent-color);">
+        <h2 class="fw-bold">Watchlist <span class="text-info">{{ nama.capitalize() }}</span></h2>
+        <p class="text-white-50 small">List drakor yang ingin kamu tonton nanti.</p>
+        <hr class="border-secondary">
+        
+        <div class="list-group">
+            {% for item in list_nonton %}
+                <div class="list-group-item bg-dark text-white border-secondary mb-2 d-flex justify-content-between align-items-center">
+                    <span>🎬 {{ item.judul_drakor }}</span>
+                    <form action="/remove_from_watchlist" method="POST" class="d-inline">
+                        <input type="hidden" name="judul_drakor" value="{{ item.judul_drakor }}">
+                        <input type="hidden" name="nama_user" class="input-nama-otomatis" value="{{ nama }}">
+                        <button type="submit" class="btn btn-danger btn-sm fw-bold px-3 py-1" style="border-radius: 10px;">
+                            <i class="bi bi-trash3-fill me-1"></i> Hapus
+                        </button>
+                    </form>
+                </div>
+            {% else %}
+                <div class="text-center py-5">
+                    <p class="opacity-50">Belum ada drakor di list kamu.</p>
+                    <a href="/explore" class="btn btn-outline-info btn-sm">Cari Drakor Yuk!</a>
+                </div>
+            {% endfor %}
+        </div>
+        
+        <a href="/explore" class="btn btn-outline-info btn-sm">Cari Drakor Yuk!</a>
+    </div>
+</div>
+{% endblock %}
